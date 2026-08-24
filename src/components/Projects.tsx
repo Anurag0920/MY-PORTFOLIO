@@ -1,0 +1,403 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useState, useRef, MouseEvent } from "react";
+import { motion } from "motion/react";
+import { Github, ExternalLink, Calendar, Monitor, Smartphone, Globe, Sun, CloudRain, GraduationCap, LayoutGrid } from "lucide-react";
+import { PROFILE_DATA, Project } from "../types";
+
+export default function Projects() {
+  return (
+    <section
+      id="projects"
+      className="relative w-full py-24 px-6 md:px-12 lg:px-24 border-b border-black/5 dark:border-white/5 bg-transparent"
+    >
+      <div className="max-w-7xl mx-auto w-full">
+        {/* 1. SECTION HEADER */}
+        <div className="flex flex-col mb-20">
+          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+            03 / PORTFOLIO SHOWCASE
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight leading-tight text-[#0A0B0D] dark:text-white max-w-2xl">
+            Selected projects that merge <span className="text-brand dark:text-brand-light">visual art</span> with pixel-perfect development.
+          </h2>
+        </div>
+
+        {/* 2. PROJECTS LIST - Large Immersive Editorial Cards */}
+        <div className="flex flex-col gap-28 md:gap-40">
+          {PROFILE_DATA.projects.map((proj, idx) => (
+            <ProjectCard key={proj.id} project={proj} index={idx} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+interface ProjectCardProps {
+  key?: string;
+  project: Project;
+  index: number;
+}
+
+function ProjectCard({ project, index }: ProjectCardProps) {
+  const [rotate, setRotate] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+  const mockupRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const card = mockupRef.current;
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+
+    // Relative cursor coordinates from center of the card
+    const mouseX = e.clientX - rect.left - width / 2;
+    const mouseY = e.clientY - rect.top - height / 2;
+
+    // Convert mouse coordinates to degree rotations (pitch & yaw)
+    const rotateX = -(mouseY / (height / 2)) * 15; // pitch
+    const rotateY = (mouseX / (width / 2)) * 15; // yaw
+
+    setRotate({ x: rotateX, y: rotateY });
+  };
+
+  const handleMouseLeave = () => {
+    setRotate({ x: 0, y: 0 });
+    setIsHovered(false);
+  };
+
+  const isEven = index % 2 === 0;
+
+  return (
+    <div
+      className={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center`}
+      id={`project-card-${project.id}`}
+    >
+      {/* METADATA COLUMN (Left/Right depending on even index) */}
+      <div className={`lg:col-span-5 flex flex-col justify-center order-2 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+        {/* Project Index */}
+        <div className="font-display font-black text-xs text-brand/80 tracking-widest mb-3 flex items-center gap-2">
+          <span>PROJECT {project.number}</span>
+          <span className="w-8 h-[1px] bg-brand/30" />
+        </div>
+
+        {/* Project Title */}
+        <h3 className="text-2xl sm:text-4xl font-display font-black tracking-tight text-[#0A0B0D] dark:text-white leading-tight mb-5">
+          {project.title}
+        </h3>
+
+        {/* Description */}
+        <p className="text-sm sm:text-base text-[#555] dark:text-[#999] leading-relaxed mb-6 font-medium">
+          {project.description}
+        </p>
+
+        {/* Technologies used */}
+        <div className="flex flex-wrap gap-2 mb-8">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="text-[10px] font-mono font-black uppercase tracking-wider px-3 py-1.5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-lg text-[#555] dark:text-[#CCC]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-wrap gap-4 z-10">
+          <a
+            href={project.demo}
+            target="_blank"
+            referrerPolicy="no-referrer"
+            className="group inline-flex items-center gap-2 px-6 py-3.5 bg-brand text-black font-black text-xs uppercase tracking-widest rounded-full overflow-hidden shadow-lg shadow-brand/10 hover:shadow-brand/20 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            id={`proj-btn-demo-${project.id}`}
+          >
+            <ExternalLink size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            View Project
+          </a>
+
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              referrerPolicy="no-referrer"
+              className="group inline-flex items-center gap-2 px-6 py-3.5 bg-transparent border border-black/20 dark:border-white/10 hover:border-brand/40 text-[#0A0B0D] dark:text-white font-black text-xs uppercase tracking-widest rounded-full transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              id={`proj-btn-git-${project.id}`}
+            >
+              <Github size={13} className="text-[#0A0B0D] dark:text-white group-hover:text-brand transition-colors" />
+              GitHub Repo
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* 3D DEVICE DISPLAY COLUMN (Right/Left depending on even index) */}
+      <div
+        className={`lg:col-span-7 flex justify-center items-center order-1 ${isEven ? "lg:order-2" : "lg:order-1"}`}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onMouseEnter={() => setIsHovered(true)}
+        data-cursor-project="VIEW"
+      >
+        <div
+          ref={mockupRef}
+          className="relative w-full max-w-[550px] aspect-[16/10] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-4 md:p-6 flex flex-col justify-between overflow-hidden perspective-1000 preserve-3d"
+          style={{
+            transform: `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
+            boxShadow: isHovered 
+              ? "0 30px 60px -15px rgba(192, 243, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
+              : "0 20px 40px -20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
+            transition: rotate.x === 0 && rotate.y === 0 ? "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s" : "none"
+          }}
+          id={`project-3d-mockup-${project.id}`}
+        >
+          {/* Ambient Glass Reflection Accent */}
+          <div 
+            className="absolute inset-0 pointer-events-none opacity-40 mix-blend-overlay transition-transform duration-300"
+            style={{ 
+              background: "linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 60%)",
+              transform: `translate3d(${rotate.y * 1.5}px, ${-rotate.x * 1.5}px, 0)`
+            }} 
+          />
+
+          {/* Browser Dock Header */}
+          <div className="w-full flex items-center justify-between bg-black/10 dark:bg-white/5 border-b border-black/10 dark:border-white/10 px-3 py-2 rounded-xl translate-z-10 preserve-3d mb-4 shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-green-500/80 inline-block" />
+            </div>
+            <div className="text-[10px] font-mono tracking-widest text-[#555] dark:text-[#999] bg-white/5 px-4 py-0.5 rounded-md border border-black/5 dark:border-white/5 truncate max-w-[220px]">
+              https://anurag-chaudhary.io/project-{project.number}
+            </div>
+            <div className="flex gap-1">
+              <Monitor size={10} className="text-[#666]" />
+            </div>
+          </div>
+
+          {/* Device Core Inner Application Display (Deep depth translate Z!) */}
+          <div
+            className="flex-1 w-full bg-[#FBFBFA] dark:bg-[#0E0F12] border border-black/10 dark:border-white/5 rounded-xl overflow-hidden flex flex-col p-4 shadow-inner relative transition-transform duration-300 preserve-3d"
+            style={{ 
+              transform: isHovered ? "translateZ(35px)" : "translateZ(0px)",
+              transition: "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)"
+            }}
+          >
+            {/* Conditional renders based on project imageType */}
+            {project.imageType === "school" && <MockSchoolWebsite />}
+            {project.imageType === "business" && <MockBusinessLanding />}
+            {project.imageType === "dashboard" && <MockDashboard />}
+            {project.imageType === "weather" && <MockWeatherTracker />}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 3. SUBMOCK DESIGN WORKSPACES */
+
+// A: SCHOOL WEBSITE DESIGN WORKSPACE
+function MockSchoolWebsite() {
+  return (
+    <div className="w-full h-full flex flex-col justify-between text-[#0A0B0D] dark:text-white select-none">
+      {/* Banner / Header section */}
+      <div className="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-2">
+        <div className="flex items-center gap-1.5">
+          <GraduationCap className="text-brand h-4 w-4" />
+          <span className="text-[10px] font-display font-black tracking-wider">APEX ACADEMY</span>
+        </div>
+        <div className="flex gap-3 text-[8px] font-bold opacity-60">
+          <span>Admissions</span>
+          <span>Academics</span>
+          <span>Gallery</span>
+        </div>
+      </div>
+
+      {/* Hero display */}
+      <div className="flex-1 flex flex-col justify-center items-center text-center my-2 p-3 bg-brand/5 rounded-lg border border-brand/10">
+        <h4 className="text-[13px] font-display font-extrabold tracking-tight mb-1">Empowering Futures, Inspiring Minds</h4>
+        <p className="text-[8px] opacity-75 max-w-[240px] leading-relaxed">
+          Our holistic approach combines advanced research frameworks with tailored academic exploration programs.
+        </p>
+        <span className="mt-2.5 px-3 py-1 bg-brand text-black text-[7px] font-black uppercase tracking-widest rounded-full shadow-md">
+          Explore Admissions
+        </span>
+      </div>
+
+      {/* Grid segments */}
+      <div className="grid grid-cols-3 gap-2">
+        <div className="p-2 bg-black/5 dark:bg-white/5 rounded border border-black/5 dark:border-white/5 text-center">
+          <span className="block text-[9px] font-black text-brand">100%</span>
+          <span className="text-[6px] opacity-65 font-black">Success Rate</span>
+        </div>
+        <div className="p-2 bg-black/5 dark:bg-white/5 rounded border border-black/5 dark:border-white/5 text-center">
+          <span className="block text-[9px] font-black text-brand">50+</span>
+          <span className="text-[6px] opacity-65 font-black">Expert Faculty</span>
+        </div>
+        <div className="p-2 bg-black/5 dark:bg-white/5 rounded border border-black/5 dark:border-white/5 text-center">
+          <span className="block text-[9px] font-black text-brand">A++</span>
+          <span className="text-[6px] opacity-65 font-black">NAAC Grade</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// B: BUSINESS LANDING PAGE WORKSPACE
+function MockBusinessLanding() {
+  return (
+    <div className="w-full h-full flex flex-col justify-between text-[#0A0B0D] dark:text-white select-none">
+      {/* Navbar row */}
+      <div className="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-2">
+        <div className="flex items-center gap-1">
+          <span className="w-2.5 h-2.5 rounded-full bg-brand" />
+          <span className="text-[10px] font-display font-black tracking-widest">NEXUS CO.</span>
+        </div>
+        <div className="flex gap-3 text-[8px] font-bold opacity-60">
+          <span>Services</span>
+          <span>Enterprise</span>
+          <span>Contact</span>
+        </div>
+      </div>
+
+      {/* Hero row split */}
+      <div className="flex-1 grid grid-cols-2 gap-3 items-center my-2">
+        <div className="flex flex-col gap-1 text-left">
+          <span className="text-[6px] font-black tracking-wider text-brand uppercase">NEXT-GEN ANALYTICS</span>
+          <h4 className="text-[14px] font-display font-black leading-tight">Scale Your Digital Output.</h4>
+          <p className="text-[7px] opacity-75 leading-relaxed">
+            Automating analytical schemas through structured assets.
+          </p>
+        </div>
+        {/* Abstract 3D graphic block in mockup */}
+        <div className="relative h-full min-h-[70px] bg-black/10 dark:bg-white/5 rounded-lg border border-black/5 dark:border-white/5 overflow-hidden flex items-center justify-center">
+          <div className="absolute w-8 h-8 rounded-full border border-brand/20 animate-ping" />
+          <div className="w-6 h-6 rounded-lg bg-brand transform rotate-12 flex items-center justify-center shadow-lg shadow-brand/10">
+            <Globe className="h-3 w-3 text-black" />
+          </div>
+        </div>
+      </div>
+
+      {/* Trust factors */}
+      <div className="flex items-center justify-between bg-black/5 dark:bg-white/5 px-3 py-1.5 rounded-lg border border-black/5 dark:border-white/5">
+        <span className="text-[7px] font-black opacity-45">TRUSTED BY LEADERS WORLDWIDE:</span>
+        <div className="flex gap-2 text-[7px] font-mono font-black opacity-80">
+          <span>[STRIPE]</span>
+          <span>[LINEAR]</span>
+          <span>[VERCEL]</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// C: MODERN DASHBOARD INTERFACE WORKSPACE
+function MockDashboard() {
+  return (
+    <div className="w-full h-full flex gap-3 text-[#0A0B0D] dark:text-white select-none">
+      {/* Mini Sidebar dock */}
+      <div className="w-12 border-r border-black/10 dark:border-white/5 pr-2 flex flex-col gap-2.5 py-1">
+        <div className="w-5 h-5 rounded-md bg-brand/10 flex items-center justify-center shrink-0">
+          <LayoutGrid className="text-brand h-3 w-3" />
+        </div>
+        <div className="flex-1 flex flex-col gap-1.5">
+          <div className="h-2 w-full bg-brand/20 rounded" />
+          <div className="h-2 w-3/4 bg-black/10 dark:bg-white/5 rounded" />
+          <div className="h-2 w-full bg-black/10 dark:bg-white/5 rounded" />
+          <div className="h-2 w-1/2 bg-black/10 dark:bg-white/5 rounded" />
+        </div>
+        <div className="h-3 w-3 rounded-full bg-black/15 dark:bg-white/10" />
+      </div>
+
+      {/* Dashboard main workspace */}
+      <div className="flex-1 flex flex-col justify-between py-1">
+        {/* Metric header */}
+        <div className="flex justify-between items-center pb-1.5 border-b border-black/5 dark:border-white/5">
+          <span className="text-[9px] font-display font-black tracking-tight">ANALYTICS COMMAND</span>
+          <span className="text-[8px] font-mono font-bold bg-emerald-500/10 text-emerald-500 px-1.5 py-0.5 rounded">Active</span>
+        </div>
+
+        {/* 3 Stats Grid */}
+        <div className="grid grid-cols-3 gap-2 my-2">
+          <div className="bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 p-1.5 rounded">
+            <span className="block text-[6px] opacity-60">Session Views</span>
+            <span className="text-[9px] font-mono font-black">24.5K</span>
+          </div>
+          <div className="bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 p-1.5 rounded">
+            <span className="block text-[6px] opacity-60">Conversion</span>
+            <span className="text-[9px] font-mono font-black text-brand">3.4%</span>
+          </div>
+          <div className="bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 p-1.5 rounded">
+            <span className="block text-[6px] opacity-60">Latency</span>
+            <span className="text-[9px] font-mono font-black text-emerald-500">14ms</span>
+          </div>
+        </div>
+
+        {/* Analytical bar chart visualizer */}
+        <div className="flex-1 bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded p-2 flex flex-col justify-between">
+          <span className="text-[6px] font-bold opacity-50">MONTHLY TRAFFIC VELOCITY DISTRIBUTION</span>
+          <div className="flex items-end gap-1.5 h-8 pt-2">
+            <div className="flex-1 bg-brand/30 h-1/2 rounded-t" />
+            <div className="flex-1 bg-brand/30 h-2/3 rounded-t" />
+            <div className="flex-1 bg-brand/40 h-3/4 rounded-t" />
+            <div className="flex-1 bg-brand h-full rounded-t" />
+            <div className="flex-1 bg-brand/50 h-5/6 rounded-t" />
+            <div className="flex-1 bg-brand/20 h-1/3 rounded-t" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// D: INTERACTIVE WEATHER TRACKER WORKSPACE
+function MockWeatherTracker() {
+  return (
+    <div className="w-full h-full flex flex-col justify-between text-[#0A0B0D] dark:text-white select-none">
+      {/* Search mock bar */}
+      <div className="flex items-center gap-2 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 px-2 py-1 rounded-lg">
+        <span className="text-[8px] font-black text-[#555]">CITY:</span>
+        <div className="flex-1 text-[8px] font-bold tracking-wide">Gurugram, India</div>
+        <Sun className="h-3 w-3 text-brand animate-spin" style={{ animationDuration: '8s' }} />
+      </div>
+
+      {/* Weather active block */}
+      <div className="flex-1 flex items-center justify-between my-2 bg-brand/5 p-3 rounded-xl border border-brand/10">
+        <div className="text-left">
+          <span className="text-[8px] font-black uppercase opacity-60">Current Atmosphere</span>
+          <h4 className="text-[20px] font-display font-black leading-none my-0.5">32°C</h4>
+          <span className="text-[7px] font-bold tracking-wider opacity-95 text-brand-dark dark:text-brand">Sunny with light winds</span>
+        </div>
+        <div className="flex flex-col items-center">
+          <Sun className="h-8 w-8 text-brand animate-pulse" />
+          <span className="text-[6px] font-mono opacity-50 mt-1">UV Index: Extreme</span>
+        </div>
+      </div>
+
+      {/* Weather details row */}
+      <div className="grid grid-cols-2 gap-2">
+        <div className="flex items-center justify-between bg-black/5 dark:bg-white/5 p-1.5 rounded border border-black/5 dark:border-white/5">
+          <div className="flex items-center gap-1">
+            <CloudRain size={8} className="text-blue-400" />
+            <span className="text-[6px] opacity-60">Precipitation</span>
+          </div>
+          <span className="text-[8px] font-mono font-black">12%</span>
+        </div>
+        <div className="flex items-center justify-between bg-black/5 dark:bg-white/5 p-1.5 rounded border border-black/5 dark:border-white/5">
+          <div className="flex items-center gap-1">
+            <Sun size={8} className="text-yellow-400" />
+            <span className="text-[6px] opacity-60">Humidity</span>
+          </div>
+          <span className="text-[8px] font-mono font-black">45%</span>
+        </div>
+      </div>
+    </div>
+  );
+}

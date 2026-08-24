@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  
+  --color-brand: #FF4E00;
+  --color-brand-dark: #D43F00;
+  --color-brand-light: #FF6C2F;
+  
+  --color-dark-bg: #0A0A0A;
+  --color-dark-surface: #121212;
+  --color-dark-card: #1C1C1C;
+  --color-dark-border: rgba(255, 255, 255, 0.1);
+  
+  --color-light-bg: #F5F5F4;
+  --color-light-surface: #FFFFFF;
+  --color-light-card: #EBEBEA;
+  --color-light-border: rgba(0, 0, 0, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  
+  body {
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  /* Vertical Editorial Text writing utilities */
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  
+  /* Magazine Editorial Glow Backdrops */
+  .gradient-glow {
+    background: radial-gradient(circle at center, rgba(255, 78, 0, 0.15) 0%, transparent 70%);
+  }
+  .gradient-glow-light {
+    background: radial-gradient(circle at center, rgba(255, 78, 0, 0.06) 0%, transparent 70%);
+  }
+  
+  /* Glass Card Editorial layout elements */
+  .glass-card-editorial {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+  }
+  .glass-card-editorial-light {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  /* Glassmorphism */
+  .glass-dark {
+    background: rgba(18, 18, 18, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-light {
+    background: rgba(245, 245, 244, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #86BC25;
+}
+
+/* Custom animations for particles & grids */
+@keyframes grid-pulse {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.animate-grid-pulse {
+  animation: grid-pulse 8s infinite ease-in-out;
+}
+
