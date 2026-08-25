@@ -5,7 +5,7 @@
 
 import { useState, useRef, MouseEvent } from "react";
 import { motion } from "motion/react";
-import { Github, ExternalLink, Calendar, Monitor, Smartphone, Globe, Sun, CloudRain, GraduationCap, LayoutGrid } from "lucide-react";
+import { Github, ExternalLink, Calendar, Monitor, Smartphone, Globe, Sun, CloudRain, GraduationCap, LayoutGrid, Coffee, Sparkles } from "lucide-react";
 import { PROFILE_DATA, Project } from "../types";
 
 export default function Projects() {
@@ -250,48 +250,53 @@ function MockSchoolWebsite() {
   );
 }
 
-// B: BUSINESS LANDING PAGE WORKSPACE
+// B: ARTISAN CAFÉ LANDING PAGE WORKSPACE (Maison Dorée)
 function MockBusinessLanding() {
   return (
     <div className="w-full h-full flex flex-col justify-between text-[#0A0B0D] dark:text-white select-none">
       {/* Navbar row */}
       <div className="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-2">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-brand" />
-          <span className="text-[10px] font-display font-black tracking-widest">NEXUS CO.</span>
+          <span className="text-[10px] font-display font-black tracking-widest">MAISON DORÉE</span>
         </div>
         <div className="flex gap-3 text-[8px] font-bold opacity-60">
-          <span>Services</span>
-          <span>Enterprise</span>
-          <span>Contact</span>
+          <span>Atelier</span>
+          <span>Boulangerie</span>
+          <span>Sourcing</span>
         </div>
       </div>
 
       {/* Hero row split */}
       <div className="flex-1 grid grid-cols-2 gap-3 items-center my-2">
         <div className="flex flex-col gap-1 text-left">
-          <span className="text-[6px] font-black tracking-wider text-brand uppercase">NEXT-GEN ANALYTICS</span>
-          <h4 className="text-[14px] font-display font-black leading-tight">Scale Your Digital Output.</h4>
+          <div className="flex items-center gap-1">
+            <Sparkles size={8} className="text-brand animate-pulse" />
+            <span className="text-[6px] font-black tracking-wider text-brand uppercase">SPRING ATELIER 2700K</span>
+          </div>
+          <h4 className="text-[13px] font-display font-black leading-tight">Artisan Viennoiserie & Specialty Brews</h4>
           <p className="text-[7px] opacity-75 leading-relaxed">
-            Automating analytical schemas through structured assets.
+            Meticulous 27-layer butter croissants & micro-lot pour-overs.
           </p>
         </div>
-        {/* Abstract 3D graphic block in mockup */}
-        <div className="relative h-full min-h-[70px] bg-black/10 dark:bg-white/5 rounded-lg border border-black/5 dark:border-white/5 overflow-hidden flex items-center justify-center">
-          <div className="absolute w-8 h-8 rounded-full border border-brand/20 animate-ping" />
-          <div className="w-6 h-6 rounded-lg bg-brand transform rotate-12 flex items-center justify-center shadow-lg shadow-brand/10">
-            <Globe className="h-3 w-3 text-black" />
-          </div>
+        
+        {/* Abstract luxury croissant & coffee representation */}
+        <div className="relative h-full min-h-[70px] bg-black/10 dark:bg-white/5 rounded-lg border border-black/5 dark:border-white/5 overflow-hidden flex flex-col items-center justify-center p-2">
+          <div className="absolute w-8 h-8 rounded-full border border-brand/10 animate-pulse" />
+          <Coffee className="h-5 w-5 text-brand mb-1" />
+          <span className="text-[6px] font-mono font-bold tracking-tight opacity-90 px-1.5 py-0.5 bg-black/10 dark:bg-white/10 rounded">
+            Batch Released: 4:00 AM
+          </span>
         </div>
       </div>
 
-      {/* Trust factors */}
-      <div className="flex items-center justify-between bg-black/5 dark:bg-white/5 px-3 py-1.5 rounded-lg border border-black/5 dark:border-white/5">
-        <span className="text-[7px] font-black opacity-45">TRUSTED BY LEADERS WORLDWIDE:</span>
+      {/* Sensory atmosphere specs */}
+      <div className="flex items-center justify-between bg-brand/5 dark:bg-brand/10 px-3 py-1.5 rounded-lg border border-brand/20">
+        <span className="text-[7px] font-black text-brand">SENSORY ATMOSPHERE REPORT:</span>
         <div className="flex gap-2 text-[7px] font-mono font-black opacity-80">
-          <span>[STRIPE]</span>
-          <span>[LINEAR]</span>
-          <span>[VERCEL]</span>
+          <span>[93°C BREW]</span>
+          <span>[27-LAYER GOLD]</span>
+          <span>[JAZZ VINYL]</span>
         </div>
       </div>
     </div>

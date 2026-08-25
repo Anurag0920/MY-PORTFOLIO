@@ -19,7 +19,7 @@ A premium, highly interactive, and responsive developer portfolio website design
 
 1. **Header Navigation & State**: Smooth-scrolling anchor indicators coupled with a tactile dark/light theme switch.
 2. **Interactive Visual Pipeline**: A step-by-step breakdown (Design, Develop, Refine, Deploy) explaining the visual engineering process.
-3. **Responsive Project Showcases**: Modern layout cards highlighting technologies, interactive action buttons (View Code, Live Demo), and responsive hover feedback.
+3. **Responsive Project Showcases**: Modern interactive cards featuring real-world projects such as **Maison Dorée — Artisan Café & Luxury Pâtisserie** (featuring a dynamic seasonal atmosphere engine, custom 3D design previews, and menu filter booklets). Each card integrates direct "View Project" and "GitHub Repo" portals.
 4. **Professional Experience Timeline**:
    - **Frontend Developer Intern (Vapt Solutions)**: Responsive UI optimization, asset compression, and robust cross-browser engineering.
    - **Freelance Web Development**: Customized business-centric landing pages and fast interactive layouts.

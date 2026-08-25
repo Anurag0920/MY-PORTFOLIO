@@ -81,14 +81,14 @@ export const PROFILE_DATA = {
       demo: "https://github.com/Anurag0920"
     },
     {
-      id: "business-landing",
+      id: "maison-doree",
       number: "02",
-      title: "Business Landing Page",
-      description: "Modern responsive business website with smooth scrolling interactions and optimized frontend assets.",
-      technologies: ["HTML5", "CSS3", "JavaScript", "Motion Design", "Asset Optimization"],
+      title: "Maison Dorée — Artisan Café & Luxury Pâtisserie",
+      description: "An immersive, editorial web application celebrating slow-fermented French viennoiserie, fine pâtisserie, and single-estate specialty coffee. It features a dynamic seasonal atmosphere engine, 3D interactive hero states, and an automated dawn-to-dusk baking timetable scheduler.",
+      technologies: ["React 19", "TypeScript", "Tailwind CSS v4", "Three.js", "Motion", "React Router"],
       imageType: "business",
-      github: "https://github.com/Anurag0920",
-      demo: "https://github.com/Anurag0920"
+      github: "https://github.com/Anurag0920/Maison-Dor-e",
+      demo: "https://masondoree.netlify.app"
     },
     {
       id: "dashboard-interface",
