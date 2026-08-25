@@ -2,6 +2,8 @@
 
 A premium, highly interactive, and responsive developer portfolio website designed for **Anurag Chaudhary**, Frontend Developer & Web Designer. This single-page digital experience showcases professional credentials, projects, work history, and custom design pipelines with elegant micro-interactions, dark/light mode optimization, and deliberate motion design.
 
+🔗 **Live Demo**: [portfolio9anurag.netlify.app](https://portfolio9anurag.netlify.app)
+
 ---
 
 ## 🎨 Design & Aesthetic Identity
