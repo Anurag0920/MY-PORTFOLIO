@@ -253,50 +253,184 @@ function MockSchoolWebsite() {
 // B: ARTISAN CAFÉ LANDING PAGE WORKSPACE (Maison Dorée)
 function MockBusinessLanding() {
   return (
-    <div className="w-full h-full flex flex-col justify-between text-[#0A0B0D] dark:text-white select-none">
-      {/* Navbar row */}
-      <div className="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-2">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-brand" />
-          <span className="text-[10px] font-display font-black tracking-widest">MAISON DORÉE</span>
+    <div className="absolute inset-0 bg-gradient-to-br from-[#120804] via-[#1c0e08] to-[#0a0402] text-[#F3EFEA] p-3 flex flex-col justify-between select-none overflow-hidden font-sans">
+      {/* Editorial Header Row */}
+      <div className="flex items-center justify-between border-b border-[#D49E53]/10 pb-2 z-10 shrink-0">
+        <div className="flex items-center gap-1">
+          <div className="w-5 h-5 rounded-full border border-[#D49E53]/30 flex items-center justify-center text-[10px] text-[#D49E53] font-serif font-black shadow-inner">
+            M
+          </div>
+          <div className="flex flex-col text-left leading-none">
+            <span className="text-[7.5px] font-serif font-extrabold tracking-wide text-[#F3EFEA]">Maison Dorée</span>
+            <span className="text-[4px] tracking-widest text-[#D49E53] uppercase mt-[1px] font-bold">CAFÉ & PÂTISSERIE</span>
+          </div>
         </div>
-        <div className="flex gap-3 text-[8px] font-bold opacity-60">
-          <span>Atelier</span>
-          <span>Boulangerie</span>
-          <span>Sourcing</span>
+        
+        {/* Navigation links inside device viewport */}
+        <div className="hidden xs:flex gap-2 text-[5.5px] font-bold tracking-wider text-[#C4B3A5]">
+          <span className="text-white border-b border-[#FF7235] pb-[1px]">HOME</span>
+          <span>MENU</span>
+          <span>STORY</span>
+          <span>ATMOSPHERE</span>
+        </div>
+
+        {/* Summer Refresh badge */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 bg-[#25150d] px-1.5 py-0.5 rounded-full border border-[#FF7235]/20 text-[4.5px]">
+            <span className="text-[#FF7235] text-[5px]">☀️</span>
+            <span className="text-[#C4B3A5] font-semibold">Summer Refresh</span>
+            <span className="bg-[#FF7235]/15 text-[#FF7235] px-1 rounded-[2px] font-extrabold">AUTO</span>
+          </div>
+          <button className="bg-[#FF7235] text-white font-extrabold text-[5.5px] px-2 py-0.5 rounded-full shadow-md shadow-[#FF7235]/10 shrink-0">
+            EXPLORE →
+          </button>
         </div>
       </div>
 
-      {/* Hero row split */}
-      <div className="flex-1 grid grid-cols-2 gap-3 items-center my-2">
-        <div className="flex flex-col gap-1 text-left">
-          <div className="flex items-center gap-1">
-            <Sparkles size={8} className="text-brand animate-pulse" />
-            <span className="text-[6px] font-black tracking-wider text-brand uppercase">SPRING ATELIER 2700K</span>
+      {/* Main Hero Section Grid */}
+      <div className="flex-1 grid grid-cols-12 gap-2 items-center my-1 z-10">
+        {/* Left column: Editorial Hero details */}
+        <div className="col-span-7 flex flex-col gap-1.5 text-left">
+          <div className="inline-flex items-center gap-1 bg-[#FF7235]/15 border border-[#FF7235]/30 rounded-full px-1.5 py-0.5 w-fit">
+            <span className="text-[#FF7235] text-[5px] animate-pulse">☀️</span>
+            <span className="text-[#FF7235] text-[4.5px] font-bold tracking-wider uppercase">SUN-DRENCHED SUMMER</span>
           </div>
-          <h4 className="text-[13px] font-display font-black leading-tight">Artisan Viennoiserie & Specialty Brews</h4>
-          <p className="text-[7px] opacity-75 leading-relaxed">
-            Meticulous 27-layer butter croissants & micro-lot pour-overs.
+          
+          <div className="leading-tight">
+            <h3 className="text-[12px] xs:text-[14px] sm:text-[15px] font-serif font-black text-white leading-tight">Freshly Baked.</h3>
+            <h3 className="text-[12px] xs:text-[14px] sm:text-[15px] font-serif italic text-[#D49E53] leading-none">Sunlit Botanical Chill.</h3>
+          </div>
+          
+          <p className="text-[5.5px] xs:text-[6.5px] text-[#C4B3A5] leading-relaxed max-w-[190px]">
+            Crisp cold-drip Kyoto brews, iced elderflower tonics, Alphonso mango saffron entremets, and breezy courtyard refreshments.
           </p>
+
+          {/* Miniature Feature panel */}
+          <div className="bg-[#1f110a] border border-[#D49E53]/15 rounded-md p-1.5 flex items-center justify-between gap-2 shadow-inner">
+            <div className="flex flex-col text-left leading-tight">
+              <span className="text-[3.5px] font-extrabold tracking-wider text-[#FF7235] uppercase">SUMMER SEASONAL FEATURE</span>
+              <span className="text-[5.5px] font-serif font-bold text-white truncate max-w-[120px]">Alphonso Mango & Saffron Entremet</span>
+            </div>
+            <span className="text-[5px] font-mono text-[#D49E53] font-black px-1.5 py-0.5 bg-[#D49E53]/15 rounded border border-[#D49E53]/25 shadow-sm shrink-0">
+              ₹460
+            </span>
+          </div>
+
+          {/* Miniature bottom row CTAs */}
+          <div className="flex gap-1.5">
+            <span className="bg-[#FF7235] text-white text-[4.5px] font-black px-1.5 py-0.5 rounded-[2px] uppercase tracking-wider shadow-sm">
+              Explore Menu
+            </span>
+            <span className="border border-[#D49E53]/30 text-[#D49E53] text-[4.5px] font-black px-1.5 py-0.5 rounded-[2px] uppercase tracking-wider">
+              Visit Our Atelier
+            </span>
+          </div>
         </div>
-        
-        {/* Abstract luxury croissant & coffee representation */}
-        <div className="relative h-full min-h-[70px] bg-black/10 dark:bg-white/5 rounded-lg border border-black/5 dark:border-white/5 overflow-hidden flex flex-col items-center justify-center p-2">
-          <div className="absolute w-8 h-8 rounded-full border border-brand/10 animate-pulse" />
-          <Coffee className="h-5 w-5 text-brand mb-1" />
-          <span className="text-[6px] font-mono font-bold tracking-tight opacity-90 px-1.5 py-0.5 bg-black/10 dark:bg-white/10 rounded">
-            Batch Released: 4:00 AM
-          </span>
+
+        {/* Right column: 3D Ceramic cup, floating coffee beans & rising steam particles */}
+        <div className="col-span-5 relative h-full min-h-[105px] flex items-center justify-center">
+          {/* Central radial glow of warm lighting */}
+          <div className="absolute w-24 h-24 bg-gradient-to-r from-[#FF7235]/15 to-[#D49E53]/15 rounded-full filter blur-xl" />
+          
+          {/* Floating badge for Summer Sun Bakes */}
+          <div className="absolute top-0 left-0 bg-[#1c0d06]/90 border border-[#FF7235]/25 rounded px-1 py-0.5 flex items-center gap-1 z-10 shadow-lg">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF7235] flex items-center justify-center text-[4px] text-white">★</span>
+            <div className="flex flex-col text-left leading-none">
+              <span className="text-[4px] font-black text-[#FF7235] tracking-wide uppercase">SUMMER SUN BAKES</span>
+              <span className="text-[3.5px] text-[#C4B3A5] font-semibold">Ratnagiri Mango & Rose</span>
+            </div>
+          </div>
+
+          {/* Sparkles / Gold dust particles */}
+          <div className="absolute top-3 right-6 w-1 h-1 bg-white/40 rotate-45 animate-pulse" />
+          <div className="absolute bottom-5 left-1 w-0.5 h-0.5 bg-[#D49E53]/60 rotate-12" />
+          <div className="absolute top-10 left-4 w-1 h-1 bg-[#D49E53]/50 rotate-45" />
+          <div className="absolute bottom-2 right-4 w-0.5 h-0.5 bg-white/30" />
+          
+          {/* Orbiting Dark Chocolate Coffee Beans (floating) */}
+          <motion.div 
+            animate={{ y: [0, -3, 0], rotate: [12, 18, 12] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-2 right-2 w-3 h-5 bg-gradient-to-b from-[#3a1d10] to-[#120501] rounded-full shadow-lg border-r border-t border-[#D49E53]/15 flex items-center justify-center overflow-hidden z-20"
+          >
+            <div className="w-[0.5px] h-full bg-black/50 rotate-12" />
+          </motion.div>
+
+          <motion.div 
+            animate={{ y: [0, 4, 0], rotate: [-24, -18, -24] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            className="absolute bottom-5 -left-1 w-2.5 h-4 bg-gradient-to-b from-[#3a1d10] to-[#120501] rounded-full shadow-lg border-r border-t border-[#D49E53]/10 flex items-center justify-center overflow-hidden z-20"
+          >
+            <div className="w-[0.5px] h-full bg-black/50 -rotate-12" />
+          </motion.div>
+
+          <motion.div 
+            animate={{ y: [0, -2, 0], rotate: [45, 35, 45] }}
+            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+            className="absolute top-12 -right-1 w-2 h-3.5 bg-gradient-to-b from-[#2e1509] to-[#0a0200] rounded-full shadow-lg flex items-center justify-center overflow-hidden z-20"
+          >
+            <div className="w-[0.5px] h-full bg-black/50 rotate-6" />
+          </motion.div>
+
+          {/* Steam Particles rising from the cup */}
+          <div className="absolute bottom-10 flex gap-0.5 z-10 justify-center pointer-events-none">
+            <motion.div 
+              animate={{ y: [0, -28], opacity: [0, 0.7, 0], scale: [0.6, 1.2, 0.8] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
+              className="w-2.5 h-2.5 bg-white/20 rounded-full filter blur-[1.5px]"
+            />
+            <motion.div 
+              animate={{ y: [0, -35], opacity: [0, 0.6, 0], scale: [0.5, 1.4, 0.6] }}
+              transition={{ duration: 3.5, repeat: Infinity, ease: "easeOut", delay: 1.2 }}
+              className="w-2 h-2 bg-white/15 rounded-full filter blur-[2px]"
+            />
+            <motion.div 
+              animate={{ y: [0, -30], opacity: [0, 0.5, 0], scale: [0.7, 1.1, 0.7] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut", delay: 0.6 }}
+              className="w-3 h-3 bg-white/10 rounded-full filter blur-[1.5px]"
+            />
+          </div>
+
+          {/* Elegant Porcelain Coffee Cup and Saucer with Gold Accent */}
+          <div className="relative flex flex-col items-center justify-end h-full w-full pb-3 z-10">
+            {/* Cup Handle */}
+            <div className="absolute bottom-[22px] right-3.5 w-4.5 h-6.5 border-2 border-r-4 rounded-full rotate-12 shadow-sm" style={{ borderColor: '#F5EFE6', borderRightColor: '#D4AF37' }} />
+            
+            {/* Cup Body */}
+            <div className="w-[72px] h-[48px] bg-gradient-to-b from-[#F9F7F2] to-[#E5DFCE] rounded-b-2xl shadow-xl border-t-2 border-[#D4AF37] relative flex flex-col justify-between overflow-hidden">
+              {/* Cup inner depth shadow representing dark coffee */}
+              <div className="w-full h-1 bg-[#1c0c04]/70" />
+              {/* Gold leaf custom emblem */}
+              <div className="self-center mb-1 w-2 h-2 rounded-full border border-[#D49E53]/40 flex items-center justify-center text-[3.5px] text-[#D49E53] font-serif font-black scale-[0.7]">
+                M
+              </div>
+            </div>
+
+            {/* Saucer plate */}
+            <div className="w-[104px] h-[10px] bg-gradient-to-b from-[#F5EFE6] to-[#CCC6B3] rounded-full shadow-lg border-b border-[#B8B19E] -mt-1 relative flex items-center justify-center">
+              {/* Saucer inner gold trim line */}
+              <div className="w-[84px] h-[5px] border border-[#D4AF37]/35 rounded-full" />
+            </div>
+          </div>
+
+          {/* Floating badge for Kyoto Cold Drip */}
+          <div className="absolute bottom-1 right-0 bg-[#1c0d06]/90 border border-[#D49E53]/25 rounded px-1.5 py-0.5 flex items-center gap-1 z-20 shadow-lg">
+            <span className="text-[#D49E53] text-[5.5px]">☕</span>
+            <div className="flex flex-col text-left leading-none">
+              <span className="text-[4px] font-black text-white uppercase tracking-wide">KYOTO 12H COLD DRIP</span>
+              <span className="text-[3.5px] text-[#C4B3A5] font-semibold">Chilled Kaapi Tonic</span>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Sensory atmosphere specs */}
-      <div className="flex items-center justify-between bg-brand/5 dark:bg-brand/10 px-3 py-1.5 rounded-lg border border-brand/20">
-        <span className="text-[7px] font-black text-brand">SENSORY ATMOSPHERE REPORT:</span>
-        <div className="flex gap-2 text-[7px] font-mono font-black opacity-80">
-          <span>[93°C BREW]</span>
-          <span>[27-LAYER GOLD]</span>
-          <span>[JAZZ VINYL]</span>
+      <div className="flex items-center justify-between bg-[#25150d]/80 px-2.5 py-1.5 rounded-md border border-[#FF7235]/15 z-10 shrink-0">
+        <span className="text-[5.5px] font-black text-[#FF7235] tracking-wider uppercase">SENSORY ATELIER ACTIVE</span>
+        <div className="flex gap-2 text-[5px] font-mono font-bold text-[#C4B3A5]">
+          <span>[93°C BREW TEMPERATURE]</span>
+          <span>[27-LAYER LAMINATION]</span>
+          <span>[ACOUSTIC JAZZ VINYL]</span>
         </div>
       </div>
     </div>

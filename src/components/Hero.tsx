@@ -275,15 +275,15 @@ export default function Hero({ isDark }: HeroProps) {
               </div>
               
               {/* Dev Console Mockup Terminal */}
-              <div className="h-32 sm:h-36 bg-[#070707] rounded-lg border border-white/10 overflow-hidden relative p-3 flex flex-col justify-between font-mono select-none">
+              <div className="h-28 bg-[#070707] rounded-lg border border-white/10 overflow-hidden relative p-2.5 flex flex-col justify-between font-mono select-none">
                 {/* Window Controls */}
-                <div className="flex justify-between items-center pb-2 border-b border-white/5">
+                <div className="flex justify-between items-center pb-1.5 border-b border-white/5">
                   <div className="flex gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5F56]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFBD2E]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#27C93F]" />
+                    <span className="w-1 h-1 rounded-full bg-[#FF5F56]" />
+                    <span className="w-1 h-1 rounded-full bg-[#FFBD2E]" />
+                    <span className="w-1 h-1 rounded-full bg-[#27C93F]" />
                   </div>
-                  <span className="text-[5px] text-white/45 tracking-widest font-black uppercase">SYSTEM.LOG</span>
+                  <span className="text-[4px] text-white/45 tracking-widest font-black uppercase">SYSTEM.LOG</span>
                 </div>
 
                 {/* Console Output Code lines */}
@@ -340,6 +340,7 @@ export default function Hero({ isDark }: HeroProps) {
             >
               <div className="h-16 bg-black/5 dark:bg-white/5 rounded-lg border border-black/10 dark:border-white/10" />
               <div className="h-1.5 bg-black/15 dark:bg-white/15 w-full rounded-full" />
+              <div className="h-1.5 bg-black/10 dark:bg-white/15 w-2/3 rounded-full" />
             </motion.div>
 
           </div>
